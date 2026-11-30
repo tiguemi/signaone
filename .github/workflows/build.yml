@@ -19,5 +19,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Vérifier la présence du .htaccess
-        run: test -f dist/signa-one-vitrine/browser/.htaccess
+      - name: Vérifier les pages générées pour les liens directs
+        run: |
+          test -f dist/signa-one-vitrine/browser/.htaccess
+          test -f dist/signa-one-vitrine/browser/404.html
+          test -f dist/signa-one-vitrine/browser/realisations/chantier-1/index.html
