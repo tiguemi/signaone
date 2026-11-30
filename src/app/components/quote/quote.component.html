@@ -27,7 +27,12 @@
       </div>
 
       <div class="quote-form-wrapper">
-        <form class="quote-form" (ngSubmit)="onSubmit()" #quoteForm="ngForm">
+        <form class="quote-form" name="devis" (ngSubmit)="onSubmit(quoteForm)" #quoteForm="ngForm">
+          <!-- Piège anti-spam : invisible pour les humains, rempli par les robots -->
+          <p class="bot-field" aria-hidden="true">
+            <label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off" [(ngModel)]="botField"></label>
+          </p>
+
           <div class="form-row">
             <div class="form-group">
               <label for="name">Nom complet *</label>
@@ -116,6 +121,10 @@
             <span *ngIf="isSubmitting">Envoi en cours...</span>
             <span *ngIf="submitSuccess">✓ Demande envoyée !</span>
           </button>
+
+          <p class="form-error" *ngIf="submitError" role="alert">
+            L'envoi a échoué. Merci de réessayer ou de nous contacter directement par téléphone ou email.
+          </p>
 
           <p class="form-note">* Champs obligatoires</p>
         </form>
