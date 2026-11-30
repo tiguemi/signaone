@@ -1,0 +1,23 @@
+name: Vérification du build
+
+# Compile le site sur chaque PR et chaque push sur main.
+# Le déploiement en production est fait par l'intégration GitHub de Hostinger ;
+# ce workflow sert de garde-fou pour repérer un build cassé avant la fusion.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Vérifier la présence du .htaccess
+        run: test -f dist/signa-one-vitrine/browser/.htaccess

@@ -1,0 +1,16 @@
+# Hostinger (Apache/LiteSpeed) : renvoie toutes les URL de l'application
+# Angular vers index.html, pour que les liens directs et le rafraîchissement
+# de page (ex. /realisations/mon-chantier) fonctionnent.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Laisser passer les fichiers et dossiers qui existent réellement
+  # (JS, CSS, images, scripts PHP...).
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Tout le reste est servi par l'application Angular.
+  RewriteRule ^ index.html [L]
+</IfModule>
