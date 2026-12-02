@@ -9,4 +9,13 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./hero.component.scss']
 })
 export class HeroComponent {
+  /** Métiers affichés dans le bandeau défilant (décoratif). */
+  tickerItems = [
+    'Enseignes lumineuses',
+    'Signalétique intérieure',
+    'Habillage de façade',
+    'Marquage véhicule',
+    'Panneaux publicitaires',
+    'Lettrage découpé'
+  ];
 }

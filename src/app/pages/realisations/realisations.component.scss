@@ -1,137 +1,81 @@
+@use '../../shared/chantier-card' as cards;
+
 .realisations-page {
   min-height: 100vh;
-  background: #f8f9fa;
+  background-color: var(--so-night);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  color: var(--so-text-on-dark);
 }
 
 .page-header {
-  background: #1a1a1a;
-  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--so-header-h) + 5rem) 2rem 4.5rem;
   text-align: center;
+  border-bottom: 1px solid var(--so-line);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    width: 700px;
+    height: 320px;
+    transform: translate(-50%, -50%);
+    background: rgba(227, 30, 36, 0.2);
+    filter: blur(90px);
+    border-radius: 50%;
+  }
+
+  @media (max-width: 768px) {
+    padding: calc(var(--so-header-h) + 3rem) 1.25rem 3rem;
+  }
 }
 
 .header-inner {
-  max-width: 700px;
+  position: relative;
+  max-width: 760px;
   margin: 0 auto;
 }
 
 .section-tag {
   display: inline-block;
-  background: rgba(227, 30, 36, 0.2);
-  color: #E31E24;
-  font-size: 0.8rem;
+  font-family: var(--so-font-label);
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  padding: 0.35rem 0.9rem;
-  border-radius: 50px;
+  color: var(--so-red);
   margin-bottom: 1rem;
 }
 
 .page-title {
-  font-size: 3.5rem;
-  font-weight: 700;
-  color: white;
-  margin: 0 0 1rem;
-
-  @media (max-width: 768px) {
-    font-size: 2.2rem;
-  }
+  font-family: var(--so-font-display);
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: #FFF4F4;
+  text-shadow: var(--so-neon);
+  margin: 0 0 1.25rem;
 }
 
 .page-subtitle {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 1.2rem;
+  color: var(--so-muted-on-dark);
   margin: 0;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .chantiers-grid-wrapper {
   max-width: 1400px;
   margin: 0 auto;
   padding: 4rem 2rem 6rem;
-}
 
-.chantiers-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 2rem;
-
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  @media (max-width: 768px) {
+    padding: 2.5rem 1.25rem 4rem;
   }
 }
 
-.chantier-card {
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
-
-    .card-overlay {
-      opacity: 1;
-    }
-
-    .card-image img {
-      transform: scale(1.05);
-    }
-  }
-}
-
-.card-image {
-  position: relative;
-  aspect-ratio: 4/3;
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-    display: block;
-  }
-}
-
-.card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(227, 30, 36, 0.85) 0%, rgba(0, 0, 0, 0.65) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.overlay-cta {
-  color: white;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  padding: 0.6rem 1.4rem;
-  border-radius: 50px;
-}
-
-.card-body {
-  padding: 1.25rem 1.5rem;
-}
-
-.card-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin: 0 0 0.35rem;
-}
-
-.card-meta {
-  font-size: 0.875rem;
-  color: #888;
-  margin: 0;
-}
+@include cards.chantier-cards(320px);

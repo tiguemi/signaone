@@ -2,7 +2,7 @@
   <div class="container">
     <div class="header-content">
       <a class="logo" (click)="goHome()" style="cursor:pointer">
-        <img src="Logo_elegant_de_Signa_One.png" alt="Signa One">
+        <img src="signa-one-logo-nuit.webp" alt="Signa One">
       </a>
 
       <nav class="nav" [class.active]="isMenuOpen">
@@ -14,7 +14,7 @@
         <a class="nav-link" [class.active]="isHome && activeSection === 'contact'" (click)="navigateToSection('contact')">Contact</a>
       </nav>
 
-      <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+      <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen" aria-label="Menu">
         <span></span>
         <span></span>
         <span></span>
