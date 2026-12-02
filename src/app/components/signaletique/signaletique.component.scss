@@ -1,55 +1,47 @@
+/* Section claire : panneaux aluminium / dibond, esprit signalétique directionnelle */
 .signaletique {
   padding: 8rem 0;
-  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+  background-color: var(--so-alu);
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+  background-size: 6px 100%;
+  color: var(--so-ink);
+
+  @media (max-width: 768px) {
+    padding: 5rem 0;
+  }
 }
 
 .container {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 2rem;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 5rem;
-}
-
-.section-tag {
-  display: inline-block;
-  background: rgba(227, 30, 36, 0.1);
-  color: #E31E24;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.4rem 1rem;
-  border-radius: 50px;
-  margin-bottom: 1rem;
-}
-
-.section-title {
-  font-size: 3rem;
-  font-weight: 700;
-  color: #333;
-  margin: 0 0 1rem;
 
   @media (max-width: 768px) {
-    font-size: 2rem;
+    padding: 0 1.25rem;
   }
 }
 
+.section-header {
+  margin-bottom: 4rem;
+  max-width: 760px;
+}
+
+.section-title {
+  color: var(--so-ink);
+}
+
 .section-subtitle {
-  font-size: 1.15rem;
-  color: #666;
-  margin: 0 auto;
-  max-width: 600px;
-  line-height: 1.7;
+  font-size: 1.2rem;
+  color: var(--so-muted);
+  margin: 0;
+  max-width: 560px;
+  line-height: 1.6;
 }
 
 .signaletique-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  gap: 1.5rem;
   margin-bottom: 4rem;
 
   @media (max-width: 968px) {
@@ -57,127 +49,198 @@
   }
 }
 
+/* Une carte = un panneau directionnel */
 .signaletique-card {
-  display: flex;
-  gap: 1.5rem;
-  padding: 2.5rem;
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
-  border-left: 4px solid transparent;
-  transition: all 0.3s ease;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #D8D4CC;
+  box-shadow: 0 1px 0 #fff inset, 0 10px 30px -18px rgba(20, 20, 22, 0.35);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {
-    border-left-color: #E31E24;
-    transform: translateX(5px);
-    box-shadow: 0 8px 30px rgba(227, 30, 36, 0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px rgba(20, 20, 22, 0.45);
 
     .card-icon {
-      transform: scale(1.15);
+      background: var(--so-red);
+    }
+
+    .card-details li .bullet {
+      transform: translateX(4px);
     }
   }
 }
 
-.card-icon {
-  font-size: 2.5rem;
-  flex-shrink: 0;
-  transition: transform 0.3s ease;
-  height: fit-content;
+.card-head {
+  display: flex;
+  gap: 1.5rem;
+  padding: 2.25rem 2.25rem 1.75rem;
+
+  @media (max-width: 520px) {
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem 1.5rem 1.25rem;
+  }
 }
 
-.card-body {
-  flex: 1;
+/* Pictogramme façon plaque de signalétique */
+.card-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  background: var(--so-ink);
+  color: #fff;
+  transition: background 0.3s ease;
+
+  svg {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 .card-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #333;
-  margin: 0 0 0.75rem;
+  font-family: var(--so-font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: var(--so-ink);
+  margin: 0 0 0.5rem;
 }
 
 .card-description {
-  font-size: 1rem;
-  color: #666;
-  line-height: 1.6;
-  margin: 0 0 1.25rem;
+  font-size: 1.02rem;
+  color: var(--so-muted);
+  line-height: 1.55;
+  margin: 0;
 }
 
+/* Liste façon panneau d'orientation (une direction par ligne) */
 .card-details {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.4rem 1rem;
+  background: var(--so-ink);
 
   li {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-    color: #555;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.5rem 0.85rem 2.25rem;
+    font-family: var(--so-font-label);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+    border-top: 1px solid #2C2C32;
+
+    &:nth-child(odd) {
+      border-right: 1px solid #2C2C32;
+    }
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+
+    li {
+      padding-left: 1.5rem;
+
+      &:nth-child(odd) {
+        border-right: none;
+      }
+    }
   }
 }
 
 .bullet {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #E31E24;
-  flex-shrink: 0;
+  color: var(--so-red);
+  font-weight: 700;
+  transition: transform 0.25s ease;
 }
 
+/* Bandeau d'appel : caisson rouge avec bordure de chantier */
 .cta-banner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  background: #E31E24;
-  padding: 3rem 4rem;
-  border-radius: 20px;
+  background: var(--so-red);
+  padding: 3rem 4rem 3rem 5rem;
+  border-radius: 4px;
+  overflow: hidden;
   flex-wrap: wrap;
+  box-shadow: 0 30px 60px -30px rgba(227, 30, 36, 0.8);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    background: repeating-linear-gradient(-45deg, var(--so-ink) 0 10px, #fff 10px 20px);
+  }
 
   @media (max-width: 768px) {
-    padding: 2rem;
+    padding: 2.25rem 1.5rem 2.25rem 2.75rem;
     flex-direction: column;
-    text-align: center;
+    align-items: flex-start;
+
+    &::before {
+      width: 14px;
+    }
   }
 }
 
 .cta-text {
   h3 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: white;
+    font-family: var(--so-font-display);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #fff;
     margin: 0 0 0.5rem;
   }
 
   p {
-    font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.9);
     margin: 0;
   }
 }
 
 .cta-btn {
-  display: inline-block;
-  padding: 1rem 2.5rem;
-  background: white;
-  color: #E31E24;
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.75rem;
+  background: var(--so-ink);
+  color: #fff;
+  font-family: var(--so-font-label);
+  font-size: 1.1rem;
   font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   text-decoration: none;
-  border-radius: 50px;
+  border-radius: 2px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   white-space: nowrap;
   flex-shrink: 0;
 
   &:hover {
-    background: #f0f0f0;
+    color: var(--so-ink);
+    background: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
   }
 }

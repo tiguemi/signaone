@@ -1,23 +1,57 @@
-<section id="accueil" class="hero">
-  <div class="hero-background">
-    <div class="shape shape-1"></div>
-    <div class="shape shape-2"></div>
-    <div class="shape shape-3"></div>
+<section id="accueil" class="hero so-dark-texture">
+  <div class="hero-background" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
   </div>
 
   <div class="container">
-    <div class="hero-content">
-      <h1 class="hero-title">
-        <span class="title-main">Votre expert en</span>
-        <span class="title-highlight">Enseigne & Signalétique</span>
-      </h1>
-      <p class="hero-subtitle">
-        Solutions professionnelles pour valoriser votre image de marque et augmenter votre visibilité
-      </p>
-      <div class="hero-buttons">
-        <a href="#devis" class="btn btn-primary">Demander un devis</a>
-        <a href="#realisations" class="btn btn-secondary">Nos réalisations</a>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="title-main">Votre expert en</span>
+          <span class="title-highlight">
+            <span class="neon">Enseigne</span>
+            <span class="amp">&amp;</span>
+            <span class="letters">Signalétique</span>
+          </span>
+        </h1>
+        <p class="hero-subtitle">
+          Solutions professionnelles pour valoriser votre image de marque et augmenter votre visibilité
+        </p>
+        <div class="hero-buttons">
+          <a href="#devis" class="so-btn so-btn--neon">Demander un devis <span class="so-arrow">→</span></a>
+          <a href="#realisations" class="so-btn so-btn--ghost">Nos réalisations</a>
+        </div>
       </div>
+
+      <!-- Enseigne néon décorative -->
+      <div class="hero-sign" aria-hidden="true">
+        <div class="sign-cable"></div>
+        <svg class="sign-svg" viewBox="0 0 400 400" fill="none">
+          <rect class="sign-board" x="20" y="20" width="360" height="360" rx="28" />
+          <g class="tube tube-glow">
+            <rect x="52" y="52" width="296" height="296" rx="22" />
+            <path d="M110 200 H272 M220 140 L282 200 L220 260" />
+          </g>
+          <g class="tube tube-core">
+            <rect x="52" y="52" width="296" height="296" rx="22" />
+            <path d="M110 200 H272 M220 140 L282 200 L220 260" />
+          </g>
+          <g class="standoffs">
+            <circle cx="44" cy="44" r="7" /><circle cx="356" cy="44" r="7" />
+            <circle cx="44" cy="356" r="7" /><circle cx="356" cy="356" r="7" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bandeau défilant façon afficheur LED -->
+  <div class="led-ticker" aria-hidden="true">
+    <div class="led-track">
+      <ng-container *ngFor="let pass of [0, 1]">
+        <span class="led-item" *ngFor="let item of tickerItems">{{ item }}<i>✦</i></span>
+      </ng-container>
     </div>
   </div>
 </section>

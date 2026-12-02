@@ -1,24 +1,30 @@
 <section id="signaletique" class="signaletique">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">Notre expertise</span>
-      <h2 class="section-title">Signalétique</h2>
+      <span class="so-eyebrow">Notre expertise</span>
+      <h2 class="section-title so-title">Signalétique</h2>
       <p class="section-subtitle">Des solutions de signalétique sur mesure pour tous vos environnements professionnels</p>
     </div>
 
     <div class="signaletique-grid">
       <div class="signaletique-card" *ngFor="let item of items">
-        <div class="card-icon">{{ item.icon }}</div>
-        <div class="card-body">
-          <h3 class="card-title">{{ item.title }}</h3>
-          <p class="card-description">{{ item.description }}</p>
-          <ul class="card-details">
-            <li *ngFor="let detail of item.details">
-              <span class="bullet"></span>
-              {{ detail }}
-            </li>
-          </ul>
+        <div class="card-head">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path *ngFor="let d of item.icon" [attr.d]="d" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="card-title">{{ item.title }}</h3>
+            <p class="card-description">{{ item.description }}</p>
+          </div>
         </div>
+        <ul class="card-details">
+          <li *ngFor="let detail of item.details">
+            <span>{{ detail }}</span>
+            <span class="bullet" aria-hidden="true">→</span>
+          </li>
+        </ul>
       </div>
     </div>
 
@@ -27,7 +33,7 @@
         <h3>Un projet de signalétique ?</h3>
         <p>Nos experts vous accompagnent de la conception à la pose</p>
       </div>
-      <a href="#devis" class="cta-btn">Demander un devis</a>
+      <a href="#devis" class="cta-btn">Demander un devis <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
