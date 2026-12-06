@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 
-/** Nom du formulaire Netlify, déclaré aussi en version statique dans src/index.html. */
-const NETLIFY_FORM_NAME = 'devis';
+/** Script PHP (public/devis.php) qui envoie la demande par email depuis l'hébergement Hostinger. */
+const QUOTE_ENDPOINT = '/devis.php';
 
 @Component({
   selector: 'app-quote',
@@ -25,6 +25,9 @@ export class QuoteComponent {
   /** Champ piège anti-spam (honeypot), doit rester vide. */
   botField = '';
 
+  /** Moment d'affichage du formulaire : un envoi trop rapide est écarté comme robot côté serveur. */
+  private startedAt = Date.now();
+
   isSubmitting = false;
   submitSuccess = false;
   submitError = false;
@@ -37,13 +40,13 @@ export class QuoteComponent {
     this.submitError = false;
 
     const body = new URLSearchParams({
-      'form-name': NETLIFY_FORM_NAME,
       'bot-field': this.botField,
+      'started-at': String(this.startedAt),
       ...this.formData
     });
 
     try {
-      const response = await fetch('/', {
+      const response = await fetch(QUOTE_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: body.toString()
@@ -51,8 +54,13 @@ export class QuoteComponent {
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
+      const result = await response.json().catch(() => null);
+      if (!result?.ok) {
+        throw new Error('Réponse inattendue du serveur');
+      }
 
       this.submitSuccess = true;
+      this.startedAt = Date.now();
       form?.resetForm();
       this.formData = { name: '', email: '', phone: '', company: '', service: '', message: '' };
       setTimeout(() => (this.submitSuccess = false), 5000);
