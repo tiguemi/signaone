@@ -1,12 +1,9 @@
 name: Vérification du build
 
-# Compile le site sur chaque PR et chaque push sur main.
-# Le déploiement en production est fait par l'intégration GitHub de Hostinger ;
-# ce workflow sert de garde-fou pour repérer un build cassé avant la fusion.
+# Compile le site sur chaque PR, pour repérer un build cassé avant la fusion.
+# Le déploiement en production est fait par deploy.yml à chaque push sur main.
 on:
   pull_request:
-  push:
-    branches: [main]
 
 jobs:
   build:
