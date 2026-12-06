@@ -34,6 +34,7 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/.htaccess
+          test -f dist/devis.php
           test -f dist/realisations/chantier-1/index.html
       - name: Vérifier que les accès FTP sont configurés
         env:
