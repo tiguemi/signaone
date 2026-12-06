@@ -122,6 +122,10 @@
             <span *ngIf="submitSuccess">✓ Demande envoyée !</span>
           </button>
 
+          <p class="form-success" *ngIf="submitSuccess" role="status">
+            Merci, votre demande a bien été envoyée. Nous vous répondons sous 24h ouvrées.
+          </p>
+
           <p class="form-error" *ngIf="submitError" role="alert">
             L'envoi a échoué. Merci de réessayer ou de nous contacter directement par téléphone ou email.
           </p>
