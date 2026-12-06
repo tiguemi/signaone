@@ -18,6 +18,6 @@ jobs:
       - run: npm run build
       - name: Vérifier les pages générées pour les liens directs
         run: |
-          test -f dist/signa-one-vitrine/browser/.htaccess
-          test -f dist/signa-one-vitrine/browser/404.html
-          test -f dist/signa-one-vitrine/browser/realisations/chantier-1/index.html
+          test -f dist/.htaccess
+          test -f dist/404.html
+          test -f dist/realisations/chantier-1/index.html

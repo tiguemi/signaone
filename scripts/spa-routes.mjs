@@ -6,7 +6,7 @@
 import { copyFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const outDir = 'dist/signa-one-vitrine/browser';
+const outDir = 'dist';
 const index = join(outDir, 'index.html');
 if (!existsSync(index)) {
   console.error(`spa-routes : ${index} introuvable, lancez d'abord ng build.`);
