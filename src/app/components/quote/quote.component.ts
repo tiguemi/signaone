@@ -2,8 +2,22 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 
-/** Script PHP (public/devis.php) qui envoie la demande par email depuis l'hébergement Hostinger. */
-const QUOTE_ENDPOINT = '/devis.php';
+/**
+ * Envoi des demandes de devis par Web3Forms (https://web3forms.com), qui les transmet par email
+ * à contact@signaone.fr. La clé d'accès n'est pas secrète : elle indique seulement la boîte de réception.
+ */
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = 'ace84298-a0b5-4ead-8a46-fa021cbac75b';
+
+const SERVICE_LABELS: Record<string, string> = {
+  'enseigne-lumineuse': 'Enseigne lumineuse',
+  'signaletique-interieure': 'Signalétique intérieure',
+  'habillage-facade': 'Habillage de façade',
+  'marquage-vehicule': 'Marquage véhicule',
+  'panneau-publicitaire': 'Panneau publicitaire',
+  'lettrage-decoupe': 'Lettrage découpé',
+  'autre': 'Autre'
+};
 
 @Component({
   selector: 'app-quote',
@@ -25,9 +39,6 @@ export class QuoteComponent {
   /** Champ piège anti-spam (honeypot), doit rester vide. */
   botField = '';
 
-  /** Moment d'affichage du formulaire : un envoi trop rapide est écarté comme robot côté serveur. */
-  private startedAt = Date.now();
-
   isSubmitting = false;
   submitSuccess = false;
   submitError = false;
@@ -39,31 +50,43 @@ export class QuoteComponent {
     this.isSubmitting = true;
     this.submitError = false;
 
-    const body = new URLSearchParams({
-      'bot-field': this.botField,
-      'started-at': String(this.startedAt),
-      ...this.formData
-    });
+    // Piège anti-spam rempli : robot. On simule un succès sans rien envoyer.
+    if (this.botField) {
+      this.isSubmitting = false;
+      this.submitSuccess = true;
+      return;
+    }
+
+    const { name, company, email, phone, service, message } = this.formData;
+    const payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: `Demande de devis : ${name}${company ? ` (${company})` : ''}`,
+      from_name: 'Site Signa One',
+      replyto: email,
+      botcheck: '',
+      'Nom': name,
+      'Entreprise': company || 'Non précisée',
+      'Email': email,
+      'Téléphone': phone,
+      'Service': SERVICE_LABELS[service] ?? 'Non précisé',
+      'Projet': message
+    };
 
     try {
-      const response = await fetch(QUOTE_ENDPOINT, {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString()
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
       });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
       const result = await response.json().catch(() => null);
-      if (!result?.ok) {
+      if (!response.ok || !result?.success) {
         throw new Error('Réponse inattendue du serveur');
       }
 
       this.submitSuccess = true;
-      this.startedAt = Date.now();
       form?.resetForm();
       this.formData = { name: '', email: '', phone: '', company: '', service: '', message: '' };
-      setTimeout(() => (this.submitSuccess = false), 5000);
+      setTimeout(() => (this.submitSuccess = false), 8000);
     } catch (error) {
       console.error('Envoi du formulaire de devis impossible', error);
       this.submitError = true;
