@@ -117,6 +117,8 @@
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 0.25em;
+  /* espace entre « Enseigne » et « Signalétique » : laisse la place aux accents (É) */
+  row-gap: 0.18em;
   font-family: var(--so-font-display);
   font-weight: 900;
   text-transform: uppercase;
@@ -142,7 +144,6 @@
 /* « Signalétique » : lettres boîtier en relief */
 .letters {
   flex-basis: 100%;
-  margin-top: 0.06em;
   color: #fff;
   text-shadow:
     1px 1px 0 #B9B6BF,
