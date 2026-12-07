@@ -1,0 +1,63 @@
+<div class="ae-page so-dark-texture">
+  <header class="page-header">
+    <div class="header-inner">
+      <span class="so-eyebrow">Notre partenaire</span>
+      <h1 class="page-title">Parcours <span class="neon">enseigne</span></h1>
+      <p class="page-subtitle">
+        Pour poser une enseigne, il faut souvent l'autorisation de la mairie. Parcours enseigne s'en occupe :
+        vous faites la demande en ligne, un de leurs agents dépose le dossier en mairie et vous tient informé
+        jusqu'à la décision.
+      </p>
+      <div class="header-actions">
+        <a class="so-btn so-btn--neon" [href]="demandeUrl" target="_blank" rel="noopener">
+          Faire ma demande <span class="so-arrow">↗</span>
+        </a>
+        @if (prix) {
+          <span class="header-prix">À partir de <strong>{{ prix }}</strong></span>
+        }
+      </div>
+    </div>
+  </header>
+
+  <section class="ae-section">
+    <div class="container">
+      <h2 class="so-title block-title">Comment ça marche</h2>
+      <ol class="steps">
+        @for (etape of etapes; track etape.titre; let i = $index) {
+          <li class="step so-screws">
+            <span class="step-num" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <h3 class="step-title">{{ etape.titre }}</h3>
+            <p class="step-text">{{ etape.texte }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="ae-section ae-section--faq">
+    <div class="container faq">
+      <h2 class="so-title block-title">Questions fréquentes</h2>
+      @for (item of questions; track item.q) {
+        <details class="faq-item">
+          <summary>{{ item.q }}</summary>
+          <p>{{ item.r }}</p>
+        </details>
+      }
+    </div>
+  </section>
+
+  <section class="ae-section ae-section--cta">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-text">
+          <h2>Et l'enseigne elle-même ?</h2>
+          <p>Signa One la conçoit, la fabrique et la pose. Demandez votre devis.</p>
+        </div>
+        <div class="cta-actions">
+          <button type="button" class="cta-btn" (click)="allerAuDevis()">Demander un devis <span aria-hidden="true">→</span></button>
+          <a class="cta-btn cta-btn--light" [href]="siteUrl" target="_blank" rel="noopener">Parcours enseigne ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

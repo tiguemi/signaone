@@ -21,3 +21,4 @@ jobs:
           test -f dist/.htaccess
           test -f dist/404.html
           test -f dist/realisations/chantier-1/index.html
+          test -f dist/autorisation-enseigne/index.html

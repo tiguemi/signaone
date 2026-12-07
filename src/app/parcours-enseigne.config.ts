@@ -1,0 +1,46 @@
+/**
+ * Réglages du service « Parcours enseigne » présenté sur signaone.fr.
+ * Tout ce qui peut encore changer est regroupé ici.
+ */
+export const PARCOURS_ENSEIGNE = {
+  /**
+   * Adresse publique de la plateforme Parcours enseigne.
+   * Provisoire : environnement de recette Railway, à remplacer par l'adresse définitive.
+   */
+  url: 'https://web-production-c79a4.up.railway.app',
+
+  /** Chemin de l'espace commerçant, où le client démarre sa demande. */
+  demandePath: '/merchant',
+
+  /**
+   * Tarif affiché sur le site, par exemple '299 € HT'.
+   * Laisser à null tant qu'il n'est pas décidé : aucun prix n'est alors affiché.
+   */
+  prix: null as string | null,
+
+  /** Route de la page de présentation sur signaone.fr. */
+  pageRoute: '/autorisation-enseigne'
+};
+
+export const PARCOURS_ENSEIGNE_DEMANDE_URL = PARCOURS_ENSEIGNE.url + PARCOURS_ENSEIGNE.demandePath;
+
+/** Les étapes du service, partagées par la section d'accueil et la page dédiée. */
+export interface EtapeParcours {
+  titre: string;
+  texte: string;
+}
+
+export const ETAPES_PARCOURS: EtapeParcours[] = [
+  {
+    titre: 'Demande en ligne',
+    texte: 'Vous décrivez votre projet sur la plateforme : adresse, photos de la façade, dimensions et visuel de l\'enseigne.'
+  },
+  {
+    titre: 'Dossier et dépôt en mairie',
+    texte: 'Parcours enseigne prépare le CERFA, vérifie le dossier puis le dépose auprès de votre mairie.'
+  },
+  {
+    titre: 'Suivi jusqu\'à la décision',
+    texte: 'Demandes de compléments et décision vous sont transmises sur la plateforme, sans déplacement.'
+  }
+];
