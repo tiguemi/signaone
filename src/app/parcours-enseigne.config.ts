@@ -4,10 +4,17 @@
  */
 export const PARCOURS_ENSEIGNE = {
   /**
-   * Adresse publique de la plateforme Parcours enseigne.
-   * Provisoire : environnement de recette Railway, à remplacer par l'adresse définitive.
+   * La plateforme est-elle ouverte au public ?
+   * false : aucun lien vers la plateforme n'est affiché, le site indique « bientôt disponible ».
+   * Passer à true (et renseigner l'url définitive) le jour de l'ouverture.
    */
-  url: 'https://web-production-c79a4.up.railway.app',
+  disponible: false,
+
+  /**
+   * Adresse publique de la plateforme Parcours enseigne, à renseigner à l'ouverture.
+   * Laissée vide tant que la plateforme n'est qu'en recette, pour ne pas publier l'adresse de test.
+   */
+  url: '',
 
   /** Chemin de l'espace commerçant, où le client démarre sa demande. */
   demandePath: '/merchant',

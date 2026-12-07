@@ -16,6 +16,7 @@ interface Question {
 })
 export class AutorisationEnseigneComponent {
   readonly etapes = ETAPES_PARCOURS;
+  readonly disponible = PARCOURS_ENSEIGNE.disponible;
   readonly demandeUrl = PARCOURS_ENSEIGNE_DEMANDE_URL;
   readonly siteUrl = PARCOURS_ENSEIGNE.url;
   readonly prix = PARCOURS_ENSEIGNE.prix;
