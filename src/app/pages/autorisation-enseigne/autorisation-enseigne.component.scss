@@ -98,13 +98,6 @@
   }
 }
 
-.ae-section--alu {
-  background-color: var(--so-alu);
-  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
-  background-size: 6px 100%;
-  color: var(--so-ink);
-}
-
 .block-title {
   color: #fff;
   font-size: clamp(2.2rem, 5vw, 3.5rem);
@@ -117,14 +110,10 @@
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
 
-  @media (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 600px) {
+  @media (max-width: 800px) {
     grid-template-columns: 1fr;
   }
 }
@@ -162,68 +151,6 @@
   line-height: 1.55;
   color: var(--so-muted-on-dark);
   margin: 0;
-}
-
-/* Panneaux « compris » / « à préparer » */
-.two-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.panel {
-  background: #fff;
-  border: 1px solid #D8D4CC;
-  border-radius: 6px;
-  padding: 2.5rem 2.25rem;
-  box-shadow: 0 10px 30px -18px rgba(20, 20, 22, 0.35);
-
-  @media (max-width: 520px) {
-    padding: 2rem 1.5rem;
-  }
-}
-
-.panel-title {
-  font-family: var(--so-font-display);
-  font-size: 2.1rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1.05;
-  color: var(--so-ink);
-  margin: 0 0 1.5rem;
-}
-
-.check-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.85rem;
-
-  li {
-    display: flex;
-    gap: 0.75rem;
-    font-size: 1.05rem;
-    line-height: 1.45;
-    color: var(--so-ink);
-
-    &::before {
-      content: '→';
-      flex-shrink: 0;
-      color: var(--so-red);
-      font-weight: 700;
-    }
-  }
-}
-
-.panel-note {
-  margin: 1.5rem 0 0;
-  font-size: 0.95rem;
-  color: var(--so-muted);
 }
 
 /* FAQ */
@@ -284,6 +211,10 @@
 }
 
 /* Bandeau final */
+.ae-section--faq {
+  padding-top: 0;
+}
+
 .ae-section--cta {
   padding-top: 0;
 }

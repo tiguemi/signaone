@@ -22,9 +22,9 @@ import { PortfolioComponent } from '../../components/portfolio/portfolio.compone
   template: `
     <app-hero></app-hero>
     <app-services></app-services>
-    <app-parcours-enseigne></app-parcours-enseigne>
     <app-signaletique></app-signaletique>
     <app-portfolio></app-portfolio>
+    <app-parcours-enseigne></app-parcours-enseigne>
     <app-quote></app-quote>
     <app-contact></app-contact>
   `

@@ -1,15 +1,16 @@
 <div class="ae-page so-dark-texture">
   <header class="page-header">
     <div class="header-inner">
-      <span class="so-eyebrow">Parcours enseigne</span>
-      <h1 class="page-title">Autorisation <span class="neon">d'enseigne</span></h1>
+      <span class="so-eyebrow">Notre partenaire</span>
+      <h1 class="page-title">Parcours <span class="neon">enseigne</span></h1>
       <p class="page-subtitle">
-        Faites votre demande en ligne. Un agent Parcours enseigne dépose le dossier en mairie pour vous
-        et vous tient informé jusqu'à la décision.
+        Pour poser une enseigne, il faut souvent l'autorisation de la mairie. Parcours enseigne s'en occupe :
+        vous faites la demande en ligne, un de leurs agents dépose le dossier en mairie et vous tient informé
+        jusqu'à la décision.
       </p>
       <div class="header-actions">
         <a class="so-btn so-btn--neon" [href]="demandeUrl" target="_blank" rel="noopener">
-          Faire ma demande <span class="so-arrow">→</span>
+          Faire ma demande <span class="so-arrow">↗</span>
         </a>
         @if (prix) {
           <span class="header-prix">À partir de <strong>{{ prix }}</strong></span>
@@ -33,31 +34,7 @@
     </div>
   </section>
 
-  <section class="ae-section ae-section--alu">
-    <div class="container two-cols">
-      <div class="panel">
-        <span class="so-eyebrow">Le service</span>
-        <h2 class="panel-title">Ce qui est compris</h2>
-        <ul class="check-list">
-          @for (item of inclus; track item) {
-            <li>{{ item }}</li>
-          }
-        </ul>
-      </div>
-      <div class="panel">
-        <span class="so-eyebrow">Avant de commencer</span>
-        <h2 class="panel-title">Ce qu'il vous faut</h2>
-        <ul class="check-list">
-          @for (item of aPreparer; track item) {
-            <li>{{ item }}</li>
-          }
-        </ul>
-        <p class="panel-note">Il vous manque quelque chose ? Commencez quand même, la plateforme garde votre demande en brouillon.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="ae-section">
+  <section class="ae-section ae-section--faq">
     <div class="container faq">
       <h2 class="so-title block-title">Questions fréquentes</h2>
       @for (item of questions; track item.q) {
@@ -73,12 +50,12 @@
     <div class="container">
       <div class="cta-banner">
         <div class="cta-text">
-          <h2>Prêt à poser votre enseigne ?</h2>
-          <p>Lancez la demande d'autorisation, ou demandez-nous un devis pour l'enseigne elle-même.</p>
+          <h2>Et l'enseigne elle-même ?</h2>
+          <p>Signa One la conçoit, la fabrique et la pose. Demandez votre devis.</p>
         </div>
         <div class="cta-actions">
-          <a class="cta-btn" [href]="demandeUrl" target="_blank" rel="noopener">Faire ma demande <span aria-hidden="true">→</span></a>
-          <button type="button" class="cta-btn cta-btn--light" (click)="allerAuDevis()">Demander un devis</button>
+          <button type="button" class="cta-btn" (click)="allerAuDevis()">Demander un devis <span aria-hidden="true">→</span></button>
+          <a class="cta-btn cta-btn--light" [href]="siteUrl" target="_blank" rel="noopener">Parcours enseigne ↗</a>
         </div>
       </div>
     </div>

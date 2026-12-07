@@ -32,19 +32,15 @@ export interface EtapeParcours {
 
 export const ETAPES_PARCOURS: EtapeParcours[] = [
   {
-    titre: 'Vous décrivez votre projet en ligne',
-    texte: 'Adresse, photos de la façade, dimensions et visuel de l\'enseigne : la plateforme vous guide pièce par pièce.'
+    titre: 'Demande en ligne',
+    texte: 'Vous décrivez votre projet sur la plateforme : adresse, photos de la façade, dimensions et visuel de l\'enseigne.'
   },
   {
-    titre: 'Nous préparons le dossier',
-    texte: 'Le CERFA est pré-rempli à partir de vos réponses et le dossier est vérifié avant le dépôt, pour éviter les refus évitables.'
+    titre: 'Dossier et dépôt en mairie',
+    texte: 'Parcours enseigne prépare le CERFA, vérifie le dossier puis le dépose auprès de votre mairie.'
   },
   {
-    titre: 'Nous déposons en mairie',
-    texte: 'Un agent Parcours enseigne dépose le dossier auprès de votre mairie.'
-  },
-  {
-    titre: 'Vous suivez tout sur la plateforme',
-    texte: 'Demande de compléments, avancement, décision : vous êtes prévenu et vous répondez au même endroit, sans vous déplacer.'
+    titre: 'Suivi jusqu\'à la décision',
+    texte: 'Demandes de compléments et décision vous sont transmises sur la plateforme, sans déplacement.'
   }
 ];

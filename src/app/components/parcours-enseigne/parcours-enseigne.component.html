@@ -1,41 +1,23 @@
-<section id="autorisation" class="parcours so-dark-texture">
+<section id="autorisation" class="partner">
   <div class="container">
-    <div class="parcours-grid">
-      <div class="parcours-intro">
-        <span class="so-eyebrow">Nouveau · Parcours enseigne</span>
-        <h2 class="so-title section-title">Votre autorisation d'enseigne, <span class="neon">sans démarches</span></h2>
-        <p class="lead">
-          Avant de poser une enseigne, la plupart des communes exigent une autorisation préalable.
-          Avec Parcours enseigne, vous faites la demande en ligne et nous nous chargeons du reste :
-          dépôt du dossier en mairie, suivi et réponses aux demandes de compléments.
-        </p>
-        <ul class="parcours-points">
-          <li>Un dossier complet, CERFA compris</li>
-          <li>Dépôt en mairie fait par notre agent</li>
-          <li>Suivi en ligne jusqu'à la décision</li>
-        </ul>
-        @if (prix) {
-          <p class="parcours-prix">À partir de <strong>{{ prix }}</strong></p>
-        }
-        <div class="parcours-actions">
-          <a class="so-btn so-btn--neon" [href]="demandeUrl" target="_blank" rel="noopener">
-            Faire ma demande <span class="so-arrow">→</span>
-          </a>
-          <a class="so-btn so-btn--ghost" [routerLink]="pageRoute">Comment ça marche</a>
-        </div>
+    <div class="partner-box">
+      <div class="partner-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /><path d="M10 14l2 2 4-4" />
+        </svg>
       </div>
-
-      <ol class="parcours-steps so-screws">
-        @for (etape of etapes; track etape.titre; let i = $index) {
-          <li class="step">
-            <span class="step-num" aria-hidden="true">{{ i + 1 }}</span>
-            <div>
-              <h3 class="step-title">{{ etape.titre }}</h3>
-              <p class="step-text">{{ etape.texte }}</p>
-            </div>
-          </li>
-        }
-      </ol>
+      <div class="partner-text">
+        <span class="partner-tag">Notre partenaire · Parcours enseigne</span>
+        <h2 class="partner-title">Besoin d'une autorisation pour votre enseigne ?</h2>
+        <p>
+          Parcours enseigne s'occupe des démarches : vous faites la demande en ligne, un de leurs agents
+          dépose le dossier en mairie et vous tient informé jusqu'à la décision.
+        </p>
+      </div>
+      <div class="partner-actions">
+        <a class="so-btn so-btn--ghost" [routerLink]="pageRoute">En savoir plus</a>
+        <a class="partner-link" [href]="siteUrl" target="_blank" rel="noopener">Accéder à Parcours enseigne <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 </section>

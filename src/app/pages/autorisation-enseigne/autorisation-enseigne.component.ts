@@ -7,7 +7,7 @@ interface Question {
   r: string;
 }
 
-/** Page de présentation du service Parcours enseigne (autorisation d'enseigne en ligne). */
+/** Page de présentation de notre partenaire Parcours enseigne (autorisation d'enseigne). */
 @Component({
   selector: 'app-autorisation-enseigne',
   standalone: true,
@@ -17,44 +17,25 @@ interface Question {
 export class AutorisationEnseigneComponent {
   readonly etapes = ETAPES_PARCOURS;
   readonly demandeUrl = PARCOURS_ENSEIGNE_DEMANDE_URL;
+  readonly siteUrl = PARCOURS_ENSEIGNE.url;
   readonly prix = PARCOURS_ENSEIGNE.prix;
-
-  readonly inclus = [
-    'Vérification de votre projet au regard des règles locales',
-    'CERFA n° 14798 pré-rempli et pièces jointes contrôlées',
-    'Dépôt du dossier en mairie par un agent Parcours enseigne',
-    'Réponses aux demandes de compléments de la mairie',
-    'Suivi en ligne et notification de la décision'
-  ];
-
-  readonly aPreparer = [
-    'L\'adresse exacte du commerce',
-    'Une ou deux photos de la façade actuelle',
-    'Les dimensions de l\'enseigne et son emplacement',
-    'Un visuel ou une maquette de l\'enseigne',
-    'L\'accord du propriétaire si vous êtes locataire'
-  ];
 
   readonly questions: Question[] = [
     {
-      q: 'Ai-je vraiment besoin d\'une autorisation ?',
-      r: 'Dans la plupart des cas, oui : une enseigne nécessite une autorisation préalable de la mairie dès que la commune a un règlement local de publicité, ou que le commerce se trouve dans un secteur protégé (monument historique, site classé…). Poser une enseigne sans autorisation expose à une mise en demeure et à des amendes. En cas de doute, nous vérifions pour vous.'
+      q: 'Ai-je besoin d\'une autorisation ?',
+      r: 'Le plus souvent, oui : une enseigne demande une autorisation préalable de la mairie dès que la commune a un règlement local de publicité ou que le commerce est dans un secteur protégé. Poser sans autorisation expose à une mise en demeure et à des amendes.'
     },
     {
       q: 'Combien de temps faut-il compter ?',
-      r: 'La mairie dispose en général de deux mois après le dépôt d\'un dossier complet pour répondre, parfois plus dans les secteurs protégés. Un dossier bien préparé dès le départ évite les allers-retours qui rallongent ce délai.'
+      r: 'La mairie dispose en général de deux mois après le dépôt d\'un dossier complet, parfois plus dans les secteurs protégés.'
     },
     {
-      q: 'Dois-je me déplacer en mairie ?',
-      r: 'Non. Notre agent dépose le dossier pour vous et fait le lien avec le service urbanisme. Vous suivez l\'avancement et répondez aux éventuelles demandes de compléments directement sur la plateforme.'
+      q: 'Quand se règle la prestation ?',
+      r: 'En une seule fois, directement auprès de Parcours enseigne, avant le dépôt du dossier en mairie.'
     },
     {
-      q: 'Quand dois-je payer ?',
-      r: 'La prestation se règle en une seule fois, avant le dépôt du dossier en mairie. Il n\'y a ensuite rien à ajouter, même si la mairie demande des compléments.'
-    },
-    {
-      q: 'Faut-il faire fabriquer l\'enseigne par Signa One ?',
-      r: 'Ce n\'est pas obligatoire, mais c\'est plus simple : nous préparons le visuel et les dimensions du dossier à partir de votre projet, puis nous fabriquons et posons l\'enseigne une fois l\'autorisation obtenue.'
+      q: 'Quel lien avec Signa One ?',
+      r: 'Parcours enseigne est notre partenaire pour les démarches. Signa One conçoit, fabrique et pose votre enseigne ; les deux peuvent avancer en parallèle.'
     }
   ];
 
