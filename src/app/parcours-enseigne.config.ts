@@ -37,11 +37,11 @@ export const ETAPES_PARCOURS: EtapeParcours[] = [
   },
   {
     titre: 'Nous préparons le dossier',
-    texte: 'Le CERFA est pré-rempli à partir de vos réponses et le dossier est vérifié avant le dépôt pour éviter les refus évitables.'
+    texte: 'Le CERFA est pré-rempli à partir de vos réponses et le dossier est vérifié avant le dépôt, pour éviter les refus évitables.'
   },
   {
     titre: 'Nous déposons en mairie',
-    texte: 'Un agent Parcours enseigne dépose le dossier auprès de votre mairie. Si votre commune est raccordée à la plateforme, elle le reçoit directement en ligne.'
+    texte: 'Un agent Parcours enseigne dépose le dossier auprès de votre mairie.'
   },
   {
     titre: 'Vous suivez tout sur la plateforme',

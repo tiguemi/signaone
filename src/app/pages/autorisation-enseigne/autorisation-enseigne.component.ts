@@ -49,8 +49,8 @@ export class AutorisationEnseigneComponent {
       r: 'Non. Notre agent dépose le dossier pour vous et fait le lien avec le service urbanisme. Vous suivez l\'avancement et répondez aux éventuelles demandes de compléments directement sur la plateforme.'
     },
     {
-      q: 'Et si ma commune utilise déjà Parcours enseigne ?',
-      r: 'Le dossier lui est alors transmis directement en ligne, sans dépôt papier. Pour vous, rien ne change : même demande, même suivi.'
+      q: 'Quand dois-je payer ?',
+      r: 'La prestation se règle en une seule fois, avant le dépôt du dossier en mairie. Il n\'y a ensuite rien à ajouter, même si la mairie demande des compléments.'
     },
     {
       q: 'Faut-il faire fabriquer l\'enseigne par Signa One ?',
