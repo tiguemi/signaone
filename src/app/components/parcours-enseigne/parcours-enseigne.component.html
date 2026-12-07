@@ -16,7 +16,11 @@
       </div>
       <div class="partner-actions">
         <a class="so-btn so-btn--ghost" [routerLink]="pageRoute">En savoir plus</a>
-        <a class="partner-link" [href]="siteUrl" target="_blank" rel="noopener">Accéder à Parcours enseigne <span aria-hidden="true">↗</span></a>
+        @if (disponible) {
+          <a class="partner-link" [href]="siteUrl" target="_blank" rel="noopener">Accéder à Parcours enseigne <span aria-hidden="true">↗</span></a>
+        } @else {
+          <span class="partner-soon">Bientôt disponible</span>
+        }
       </div>
     </div>
   </div>

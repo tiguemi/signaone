@@ -11,6 +11,7 @@ import { PARCOURS_ENSEIGNE } from '../../parcours-enseigne.config';
   styleUrls: ['./parcours-enseigne.component.scss']
 })
 export class ParcoursEnseigneComponent {
+  readonly disponible = PARCOURS_ENSEIGNE.disponible;
   readonly siteUrl = PARCOURS_ENSEIGNE.url;
   readonly pageRoute = PARCOURS_ENSEIGNE.pageRoute;
 }

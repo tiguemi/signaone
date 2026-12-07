@@ -9,9 +9,13 @@
         jusqu'à la décision.
       </p>
       <div class="header-actions">
-        <a class="so-btn so-btn--neon" [href]="demandeUrl" target="_blank" rel="noopener">
-          Faire ma demande <span class="so-arrow">↗</span>
-        </a>
+        @if (disponible) {
+          <a class="so-btn so-btn--neon" [href]="demandeUrl" target="_blank" rel="noopener">
+            Faire ma demande <span class="so-arrow">↗</span>
+          </a>
+        } @else {
+          <span class="soon-badge">Bientôt disponible</span>
+        }
         @if (prix) {
           <span class="header-prix">À partir de <strong>{{ prix }}</strong></span>
         }
@@ -55,7 +59,9 @@
         </div>
         <div class="cta-actions">
           <button type="button" class="cta-btn" (click)="allerAuDevis()">Demander un devis <span aria-hidden="true">→</span></button>
-          <a class="cta-btn cta-btn--light" [href]="siteUrl" target="_blank" rel="noopener">Parcours enseigne ↗</a>
+          @if (disponible) {
+            <a class="cta-btn cta-btn--light" [href]="siteUrl" target="_blank" rel="noopener">Parcours enseigne ↗</a>
+          }
         </div>
       </div>
     </div>

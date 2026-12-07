@@ -77,6 +77,21 @@
   gap: 1.5rem;
 }
 
+.soon-badge {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--so-red);
+  border-radius: 2px;
+  font-family: var(--so-font-label);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFF4F4;
+  text-shadow: 0 0 8px var(--so-red-glow);
+  box-shadow: 0 0 16px rgba(227, 30, 36, 0.35), inset 0 0 10px rgba(227, 30, 36, 0.2);
+}
+
 .header-prix {
   font-family: var(--so-font-label);
   font-size: 1.15rem;
