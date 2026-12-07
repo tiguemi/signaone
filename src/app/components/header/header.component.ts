@@ -14,8 +14,9 @@ export class HeaderComponent implements OnInit {
   isMenuOpen = false;
   activeSection = 'accueil';
   isHome = true;
+  isAutorisation = false;
 
-  private sections = ['accueil', 'enseigne', 'signaletique', 'realisations', 'devis', 'contact'];
+  private sections = ['accueil', 'enseigne', 'autorisation', 'signaletique', 'realisations', 'devis', 'contact'];
 
   constructor(private router: Router) {}
 
@@ -23,6 +24,7 @@ export class HeaderComponent implements OnInit {
     this.isHome = this.router.url === '/';
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e: any) => {
       this.isHome = e.urlAfterRedirects === '/' || e.urlAfterRedirects.startsWith('/#');
+      this.isAutorisation = e.urlAfterRedirects.startsWith('/autorisation-enseigne');
       this.closeMenu();
     });
     this.updateActiveSection();
@@ -61,6 +63,16 @@ export class HeaderComponent implements OnInit {
           }
         }, 300);
       });
+    }
+  }
+
+  /** Sur l'accueil : défile jusqu'à la section ; ailleurs : ouvre la page dédiée. */
+  goToAutorisation() {
+    if (this.isHome) {
+      this.navigateToSection('autorisation');
+    } else {
+      this.closeMenu();
+      this.router.navigate(['/autorisation-enseigne']);
     }
   }
 

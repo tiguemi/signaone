@@ -8,6 +8,7 @@
       <nav class="nav" [class.active]="isMenuOpen">
         <a class="nav-link" [class.active]="isHome && activeSection === 'accueil'" (click)="navigateToSection('accueil')">Accueil</a>
         <a class="nav-link" [class.active]="isHome && activeSection === 'enseigne'" (click)="navigateToSection('enseigne')">Enseigne</a>
+        <a class="nav-link" [class.active]="isAutorisation || (isHome && activeSection === 'autorisation')" (click)="goToAutorisation()">Autorisation</a>
         <a class="nav-link" [class.active]="isHome && activeSection === 'signaletique'" (click)="navigateToSection('signaletique')">Signalétique</a>
         <a class="nav-link" [class.active]="isHome && activeSection === 'realisations'" (click)="navigateToSection('realisations')">Réalisations</a>
         <a class="nav-link" [class.active]="isHome && activeSection === 'devis'" (click)="navigateToSection('devis')">Devis</a>

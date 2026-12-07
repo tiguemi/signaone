@@ -1,5 +1,5 @@
 // Après `ng build` : crée une copie de index.html pour chaque route de
-// l'application (realisations/, realisations/<slug>/) ainsi qu'un 404.html.
+// l'application (realisations/, realisations/<slug>/, autorisation-enseigne/) ainsi qu'un 404.html.
 // L'hébergement Hostinger sert des fichiers statiques et régénère son propre
 // .htaccess à chaque déploiement : sans ces copies, un lien direct ou un
 // rafraîchissement sur /realisations/... renvoie une erreur 404.
@@ -20,7 +20,7 @@ if (slugs.length === 0) {
   process.exit(1);
 }
 
-const routes = ['realisations', ...slugs.map(s => `realisations/${s}`)];
+const routes = ['realisations', 'autorisation-enseigne', ...slugs.map(s => `realisations/${s}`)];
 for (const route of routes) {
   const dir = join(outDir, route);
   mkdirSync(dir, { recursive: true });

@@ -1,0 +1,90 @@
+<div class="ae-page so-dark-texture">
+  <header class="page-header">
+    <div class="header-inner">
+      <span class="so-eyebrow">Parcours enseigne</span>
+      <h1 class="page-title">Autorisation <span class="neon">d'enseigne</span></h1>
+      <p class="page-subtitle">
+        Faites votre demande en ligne. Un agent Parcours enseigne dépose le dossier en mairie pour vous
+        et vous tient informé jusqu'à la décision.
+      </p>
+      <div class="header-actions">
+        <a class="so-btn so-btn--neon" [href]="demandeUrl" target="_blank" rel="noopener">
+          Faire ma demande <span class="so-arrow">→</span>
+        </a>
+        @if (prix) {
+          <span class="header-prix">À partir de <strong>{{ prix }}</strong></span>
+        }
+      </div>
+    </div>
+  </header>
+
+  <section class="ae-section">
+    <div class="container">
+      <h2 class="so-title block-title">Comment ça marche</h2>
+      <ol class="steps">
+        @for (etape of etapes; track etape.titre; let i = $index) {
+          <li class="step so-screws">
+            <span class="step-num" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <h3 class="step-title">{{ etape.titre }}</h3>
+            <p class="step-text">{{ etape.texte }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="ae-section ae-section--alu">
+    <div class="container two-cols">
+      <div class="panel">
+        <span class="so-eyebrow">Le service</span>
+        <h2 class="panel-title">Ce qui est compris</h2>
+        <ul class="check-list">
+          @for (item of inclus; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      <div class="panel">
+        <span class="so-eyebrow">Avant de commencer</span>
+        <h2 class="panel-title">Ce qu'il vous faut</h2>
+        <ul class="check-list">
+          @for (item of aPreparer; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+        <p class="panel-note">Il vous manque quelque chose ? Commencez quand même, la plateforme garde votre demande en brouillon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ae-section">
+    <div class="container faq">
+      <h2 class="so-title block-title">Questions fréquentes</h2>
+      @for (item of questions; track item.q) {
+        <details class="faq-item">
+          <summary>{{ item.q }}</summary>
+          <p>{{ item.r }}</p>
+        </details>
+      }
+    </div>
+  </section>
+
+  <section class="ae-section ae-section--cta">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-text">
+          <h2>Prêt à poser votre enseigne ?</h2>
+          <p>Lancez la demande d'autorisation, ou demandez-nous un devis pour l'enseigne elle-même.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="cta-btn" [href]="demandeUrl" target="_blank" rel="noopener">Faire ma demande <span aria-hidden="true">→</span></a>
+          <button type="button" class="cta-btn cta-btn--light" (click)="allerAuDevis()">Demander un devis</button>
+        </div>
+      </div>
+      <p class="collectivites">
+        Vous représentez une collectivité ? Parcours enseigne permet aussi aux mairies de recevoir et d'instruire
+        les demandes d'enseigne en ligne. <a href="mailto:contact@signaone.fr?subject=Parcours%20enseigne%20%E2%80%93%20collectivit%C3%A9">Écrivez-nous</a>.
+      </p>
+    </div>
+  </section>
+</div>
