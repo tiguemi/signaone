@@ -26,9 +26,12 @@ Puis ouvrir `http://localhost:4200`.
 ## Publier une modification
 
 1. Ouvrir une pull request vers `main`.
-2. Hostinger construit automatiquement un **aperçu** de la PR et poste son
-   adresse (`*.hostingersite.com`) en commentaire de la PR. L'aperçu se met à
-   jour à chaque push et disparaît quand la PR est fermée.
+2. Le workflow « Aperçu de la PR » publie le site sur GitHub Pages et poste
+   son adresse en commentaire de la PR
+   (`https://tiguemi.github.io/signaone/pr-preview/pr-<numéro>/`). L'aperçu
+   se met à jour à chaque push et est supprimé quand la PR est fermée.
+   (L'aperçu automatique de Hostinger, `*.hostingersite.com`, affiche une 404
+   pour ce site : ne pas s'y fier.)
 3. Le workflow « Vérification du build » s'assure que le site compile.
 4. Une fois l'aperçu validé, fusionner la PR : Hostinger publie `dist/` sur
    **signaone.fr** (production). Pour revenir en arrière, il suffit d'annuler

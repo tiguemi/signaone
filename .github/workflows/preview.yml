@@ -1,0 +1,39 @@
+name: Aperçu de la PR
+
+# Publie chaque PR sur GitHub Pages (https://tiguemi.github.io/signaone/pr-preview/pr-N/)
+# pour voir le rendu avant de fusionner. Ne touche pas à la production
+# (signaone.fr est déployé par Hostinger depuis main). L'aperçu est supprimé
+# à la fermeture de la PR.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+concurrency: preview-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  preview:
+    # Les PR venant d'un fork n'ont pas le droit d'écrire sur gh-pages.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: github.event.action != 'closed'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Construire le site pour le sous-dossier de l'aperçu
+        if: github.event.action != 'closed'
+        run: |
+          npm ci
+          npx ng build --base-href /signaone/pr-preview/pr-${{ github.event.number }}/
+          node scripts/spa-routes.mjs
+      - uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
